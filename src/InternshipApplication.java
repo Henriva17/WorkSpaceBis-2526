@@ -1,11 +1,7 @@
 
 void main() {
-
-    IO.println(String.format("Hello and welcome!"));
-    System.out.println("Hello and Welcome");
-
-
-    for (int i = 1; i <= 5; i++) {
-        IO.println("i = " + i);
-    }
+    Town town1 = new Town("Antwerpen", "Belgium", 190000);
+    Town town2 = new Town("Gent", "Belgium", 175310);
+    town2.compare(town1);
+    //System.out.println(town1.nameTown +" is a bigger city in " + town1.nameCountry + " than " + town2.nameTown);
 }
