@@ -2,10 +2,8 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
     RentalSystem rentalSystem = new RentalSystem();
-    Menu menu = new Menu();
-    menu.startMenu();
 
-// Add bikes
+    // Add bikes
     rentalSystem.bikes.add(new Bike("B001", "Trek Marlin 5", "Mountain", 5.0));
     rentalSystem.bikes.add(new Bike("B002", "Giant Escape 3", "Hybrid", 4.5));
     rentalSystem.bikes.add(new Bike("B003", "Cannondale Trail 7", "Mountain", 5.5));
@@ -17,4 +15,6 @@ void main() {
     rentalSystem.bikes.add(new Bike("B009", "Merida Big Nine", "Mountain", 5.3));
     rentalSystem.bikes.add(new Bike("B010", "Batavus Finez", "City", 4.0));
 
+    Menu menu = new Menu(rentalSystem);  // dat was belangrijk om een constructor menu een arguments rentalSystzm  te kunen inzetten
+    menu.startMenu();
 }

@@ -1,9 +1,17 @@
 import  java.util.Scanner;
 
 
+
 public class Menu {
-    RentalSystem rentalSystem = new RentalSystem();
+    private RentalSystem rentalSystem;
+
     Scanner scanner = new Scanner(System.in);
+
+
+
+    public Menu(RentalSystem rentalSystem) {
+        this.rentalSystem = rentalSystem;
+    }
 
     public  void startMenu() {
 
@@ -14,6 +22,7 @@ public class Menu {
             System.out.println("2. Return a Bike");
             System.out.println("3. Exit");
 
+            System.out.print("Enter the number allocated to service (ex:1 for rent): ");
             int choice = scanner.nextInt();
             scanner.nextLine();
 
@@ -24,11 +33,31 @@ public class Menu {
                     System.out.print("Enter your name: ");
                     String clientName = scanner.nextLine();
 
-                    System.out.print("Enter your email: ");
-                    String email = scanner.nextLine();
+                    String email;
+                    while (true) {
+                        System.out.print("Enter your email: ");
+                         email = scanner.nextLine();
 
-                    System.out.print("Enter your phone number: ");
-                    String phoneNumber = scanner.nextLine();
+                        if (Validator.isValidEmail(email)) {
+                            System.out.println("Valid email");
+                            break;
+                        } else {
+                            System.out.println("Invalid email, Try again");
+                        }
+                    }
+
+                    String phoneNumber;
+                    while (true){
+                        System.out.print("Enter your phone number: ");
+                         phoneNumber = scanner.nextLine();
+
+                        if (Validator.isValidPhone(phoneNumber)) {
+                            System.out.println("Valid phoneNumber");
+                            break;
+                        } else {
+                            System.out.println("Invalid phoneNumber, Try again");
+                        }
+                    }
 
                     System.out.println("\nAvailable Bikes:");
                     for (Bike bike : rentalSystem.bikes) {
@@ -77,7 +106,7 @@ public class Menu {
                         String confirm = scanner.nextLine();
 
                         if (confirm.equalsIgnoreCase("Y")) {
-                            rentalSystem.addRent(selectedBike, newCustomer, hours);
+                            rentalSystem.addRent(selectedBike, newCustomer, (int)hours);
                             System.out.println("\nBike rented successfully.");
                         } else {
                             System.out.println("\nRental canceled.");
@@ -128,7 +157,7 @@ public class Menu {
                 case 3:
                     System.out.println("\nThank you for using Bikes Rental City!");
                     scanner.close();
-                    break;
+                    return;
 
                 default:
                     System.out.println("\nInvalid choice. Please enter a valid option.");

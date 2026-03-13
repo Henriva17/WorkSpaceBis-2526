@@ -17,7 +17,7 @@ public class RentalSystem {
     public  void addCustomer(Customer customer){
         customers.add(customer);
     }
-    public void  addRent(Bike bike, Customer customer, double hours ){
+    public void  addRent(Bike bike, Customer customer, int hours ){
         if(bike.isAvailable()){
             bike.rentBike();
             rents.add(new Rent(bike, customer, hours));
