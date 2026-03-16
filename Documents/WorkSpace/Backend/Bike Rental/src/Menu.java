@@ -155,7 +155,7 @@ public class Menu {
                     break;
 
                 case 3:
-                    System.out.println("\nThank you for using Bikes Rental City!");
+                    System.out.println("\nThank you for using Bikes Rental City and Goodbye!");
                     scanner.close();
                     return;
 
